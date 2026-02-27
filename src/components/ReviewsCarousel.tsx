@@ -65,7 +65,7 @@ const ReviewsCarousel = () => {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -50 }}
               transition={{ duration: 0.4 }}
-              className="rounded-2xl p-8 md:p-12 text-center"
+              className="glass-card rounded-2xl p-8 md:p-12 text-center"
             >
               <Quote className="w-10 h-10 text-primary/30 mx-auto mb-6" />
               <p className="text-foreground text-lg md:text-xl leading-relaxed mb-8 italic">

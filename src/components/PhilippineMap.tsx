@@ -23,44 +23,46 @@ const locations = [
 ];
 
 const PhilippineMap = () => (
-  <section id="market" className="section-padding bg-background overflow-hidden">
+  <section id="market" className="section-padding bg-white overflow-hidden">
     <div className="container mx-auto">
-      <AnimatedSection className="text-center mb-16">
-        <h2 className="font-heading font-bold text-3xl md:text-4xl lg:text-5xl text-foreground mb-4">
-          Our <span className="text-gradient">Market</span>
+      <AnimatedSection className="text-center mb-16 lg:mb-20">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary font-semibold text-sm mb-6">
+          Our Market
+        </div>
+        <h2 className="font-heading font-extrabold text-4xl lg:text-5xl text-slate-900 mb-6">
+          Strategic <span className="text-primary">Coverage</span>
         </h2>
-        <div className="w-20 h-1 gradient-primary mx-auto rounded-full mb-6" />
-        <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-          Strategically positioned across key areas in Luzon, Philippines
+        <p className="text-slate-600 text-lg max-w-2xl mx-auto font-sans">
+          Strategically positioned across key areas in Luzon to provide rapid, localized manpower support.
         </p>
       </AnimatedSection>
 
-      <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <div className="grid lg:grid-cols-2 gap-16 items-center">
         <AnimatedSection direction="left">
-          <div className="relative mx-auto w-full max-w-md">
-            <img 
-              src={mapImage} 
-              alt="Philippine Map - Service Coverage Areas" 
-              className="w-full h-auto object-contain"
+          <div className="relative mx-auto w-full max-w-md bg-slate-50 rounded-full p-8 border-4 border-white shadow-xl">
+            <img
+              src={mapImage}
+              alt="Philippine Map - Service Coverage Areas"
+              className="w-full h-auto object-contain drop-shadow-lg"
             />
           </div>
         </AnimatedSection>
 
         <AnimatedSection direction="right">
-          <div className="space-y-3">
-            <h3 className="font-heading font-bold text-2xl text-foreground mb-6">Service Coverage Areas</h3>
-            <div className="grid grid-cols-2 gap-3">
+          <div className="bg-white rounded-3xl p-8 lg:p-10 border border-slate-200/60 shadow-sm">
+            <h3 className="font-heading font-bold text-2xl text-slate-900 mb-8 border-b border-slate-100 pb-4">Service Coverage Areas</h3>
+            <div className="grid grid-cols-2 gap-4">
               {locations.map((loc, i) => (
                 <motion.div
                   key={loc.name}
-                  initial={{ opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: i * 0.05 }}
-                  className="flex items-center gap-3 bg-secondary rounded-lg p-3 border border-border hover:border-primary/30 transition-colors"
+                  transition={{ delay: i * 0.03 }}
+                  className="flex items-center gap-3 bg-slate-50 rounded-xl p-3 border border-slate-200/50 hover:border-primary/40 hover:bg-primary/5 transition-all text-sm"
                 >
-                  <div className="w-2.5 h-2.5 rounded-full gradient-primary flex-shrink-0" />
-                  <span className="text-foreground font-medium text-sm">{loc.name}</span>
+                  <div className="w-2.5 h-2.5 rounded-full bg-primary shadow-sm shadow-primary/40 flex-shrink-0" />
+                  <span className="text-slate-700 font-semibold font-sans">{loc.name}</span>
                 </motion.div>
               ))}
             </div>

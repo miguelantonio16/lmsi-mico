@@ -2,23 +2,23 @@ import { motion } from "framer-motion";
 import AnimatedSection from "./AnimatedSection";
 
 const locations = [
-  { name: "Bataan", x: 180, y: 120 },
-  { name: "Pampanga", x: 260, y: 130 },
-  { name: "Bulacan", x: 280, y: 180 },
-  { name: "Malabon", x: 220, y: 210 },
-  { name: "Quezon City", x: 250, y: 240 },
-  { name: "Mandaluyong", x: 260, y: 270 },
-  { name: "Antipolo", x: 320, y: 260 },
-  { name: "Makati", x: 270, y: 300 },
-  { name: "Parañaque", x: 260, y: 340 },
-  { name: "Las Piñas", x: 230, y: 360 },
-  { name: "Alabang", x: 290, y: 370 },
-  { name: "Laguna", x: 200, y: 400 },
-  { name: "Lucena", x: 160, y: 430 },
-  { name: "Cabuyao", x: 220, y: 420 },
-  { name: "Canlubang", x: 240, y: 440 },
-  { name: "Sta. Rosa", x: 200, y: 460 },
-  { name: "Biñan", x: 240, y: 470 },
+  { name: "Bataan", x: 195, y: 180 },
+  { name: "Pampanga", x: 240, y: 160 },
+  { name: "Bulacan", x: 265, y: 195 },
+  { name: "Malabon", x: 255, y: 218 },
+  { name: "Quezon City", x: 280, y: 230 },
+  { name: "Mandaluyong", x: 285, y: 248 },
+  { name: "Antipolo", x: 310, y: 245 },
+  { name: "Makati", x: 278, y: 262 },
+  { name: "Parañaque", x: 265, y: 278 },
+  { name: "Las Piñas", x: 250, y: 285 },
+  { name: "Alabang", x: 275, y: 288 },
+  { name: "Laguna", x: 260, y: 305 },
+  { name: "Lucena", x: 305, y: 310 },
+  { name: "Cabuyao", x: 255, y: 298 },
+  { name: "Canlubang", x: 248, y: 308 },
+  { name: "Sta. Rosa", x: 245, y: 300 },
+  { name: "Biñan", x: 252, y: 295 },
 ];
 
 const PhilippineMap = () => (
@@ -38,11 +38,11 @@ const PhilippineMap = () => (
         <AnimatedSection direction="left">
           <div className="relative mx-auto w-full max-w-md">
             {/* Modernized Luzon SVG Map */}
-            <svg viewBox="0 0 500 600" className="w-full h-auto">
+            <svg viewBox="0 0 500 750" className="w-full h-auto">
               <defs>
                 <linearGradient id="mapGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="hsl(195 85% 45%)" stopOpacity="0.15" />
-                  <stop offset="100%" stopColor="hsl(195 85% 60%)" stopOpacity="0.05" />
+                  <stop offset="0%" stopColor="hsl(195 85% 45%)" stopOpacity="0.18" />
+                  <stop offset="100%" stopColor="hsl(195 85% 60%)" stopOpacity="0.06" />
                 </linearGradient>
                 <filter id="glow">
                   <feGaussianBlur stdDeviation="3" result="coloredBlur" />
@@ -53,13 +53,94 @@ const PhilippineMap = () => (
                 </filter>
               </defs>
 
-              {/* Simplified Luzon outline */}
+              {/* Luzon */}
               <path
-                d="M180,50 Q200,30 240,40 Q280,50 310,80 Q340,110 350,150 Q360,190 340,220 Q350,240 360,260 Q370,280 360,310 Q350,340 340,360 Q330,380 310,400 Q290,420 270,450 Q250,470 230,490 Q210,500 190,490 Q170,470 160,440 Q150,410 160,380 Q150,350 140,320 Q130,290 140,260 Q130,230 140,200 Q150,170 160,140 Q170,110 180,80 Z"
+                d="M200,60 L215,55 L230,60 L245,50 L265,55 L280,65 L295,60 L310,70 L320,85 L330,100 L335,120 L340,140 L335,160 L325,175 L330,190 L340,200 L345,215 L340,230 L330,240 L320,250 L310,265 L305,280 L295,290 L280,295 L265,290 L250,295 L240,310 L225,320 L210,315 L195,305 L180,295 L170,280 L165,260 L170,240 L175,220 L170,200 L165,180 L170,160 L180,140 L185,120 L190,100 L195,80 Z"
                 fill="url(#mapGrad)"
                 stroke="hsl(195 85% 45%)"
-                strokeWidth="2"
-                opacity="0.6"
+                strokeWidth="1.5"
+                opacity="0.7"
+              />
+
+              {/* Mindoro */}
+              <path
+                d="M200,340 L220,335 L235,345 L240,365 L230,380 L215,385 L200,375 L195,360 Z"
+                fill="url(#mapGrad)"
+                stroke="hsl(195 85% 45%)"
+                strokeWidth="1.5"
+                opacity="0.5"
+              />
+
+              {/* Visayas - Panay */}
+              <path
+                d="M235,410 L255,405 L270,415 L275,435 L265,450 L245,455 L230,445 L225,425 Z"
+                fill="url(#mapGrad)"
+                stroke="hsl(195 85% 45%)"
+                strokeWidth="1.5"
+                opacity="0.5"
+              />
+
+              {/* Visayas - Negros */}
+              <path
+                d="M275,430 L290,425 L305,435 L310,455 L305,475 L290,480 L275,470 L270,450 Z"
+                fill="url(#mapGrad)"
+                stroke="hsl(195 85% 45%)"
+                strokeWidth="1.5"
+                opacity="0.5"
+              />
+
+              {/* Visayas - Cebu */}
+              <path
+                d="M315,420 L322,415 L328,425 L332,445 L330,470 L325,490 L318,495 L312,485 L308,465 L310,440 Z"
+                fill="url(#mapGrad)"
+                stroke="hsl(195 85% 45%)"
+                strokeWidth="1.5"
+                opacity="0.5"
+              />
+
+              {/* Visayas - Bohol */}
+              <path
+                d="M335,470 L350,465 L360,475 L358,490 L345,498 L332,492 Z"
+                fill="url(#mapGrad)"
+                stroke="hsl(195 85% 45%)"
+                strokeWidth="1.5"
+                opacity="0.5"
+              />
+
+              {/* Visayas - Leyte */}
+              <path
+                d="M350,410 L365,400 L380,410 L385,430 L378,450 L365,458 L350,448 L345,430 Z"
+                fill="url(#mapGrad)"
+                stroke="hsl(195 85% 45%)"
+                strokeWidth="1.5"
+                opacity="0.5"
+              />
+
+              {/* Visayas - Samar */}
+              <path
+                d="M370,370 L390,360 L405,370 L410,390 L400,410 L385,415 L370,405 L365,385 Z"
+                fill="url(#mapGrad)"
+                stroke="hsl(195 85% 45%)"
+                strokeWidth="1.5"
+                opacity="0.5"
+              />
+
+              {/* Palawan */}
+              <path
+                d="M130,310 L140,305 L148,315 L152,335 L148,360 L142,385 L135,410 L128,435 L120,460 L112,480 L105,495 L98,500 L92,495 L95,475 L102,450 L110,425 L118,400 L124,375 L128,350 L130,330 Z"
+                fill="url(#mapGrad)"
+                stroke="hsl(195 85% 45%)"
+                strokeWidth="1.5"
+                opacity="0.5"
+              />
+
+              {/* Mindanao */}
+              <path
+                d="M270,530 L295,520 L320,515 L345,520 L370,525 L390,535 L400,550 L395,570 L385,585 L370,595 L380,610 L375,630 L360,640 L340,635 L325,645 L310,650 L295,640 L280,645 L265,635 L255,620 L260,600 L270,585 L265,565 L260,550 Z"
+                fill="url(#mapGrad)"
+                stroke="hsl(195 85% 45%)"
+                strokeWidth="1.5"
+                opacity="0.5"
               />
 
               {/* Location dots with pulse */}

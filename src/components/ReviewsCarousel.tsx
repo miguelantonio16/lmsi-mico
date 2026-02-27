@@ -3,6 +3,30 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, Star, Quote } from "lucide-react";
 import AnimatedSection from "./AnimatedSection";
 
+const CompanyLogo = ({ company }: { company: string }) => {
+  const getInitials = (name: string) => {
+    const words = name.split(" ");
+    return words.map(w => w[0]).join("").toUpperCase().slice(0, 2);
+  };
+
+  const colors = [
+    { bg: "from-red-500 to-orange-500", text: "text-white" },
+    { bg: "from-purple-600 to-blue-600", text: "text-white" },
+    { bg: "from-yellow-500 to-orange-500", text: "text-white" },
+    { bg: "from-red-600 to-red-700", text: "text-white" },
+    { bg: "from-indigo-600 to-purple-600", text: "text-white" },
+  ];
+
+  const colorIndex = company.charCodeAt(0) % colors.length;
+  const color = colors[colorIndex];
+
+  return (
+    <div className={`w-16 h-16 rounded-full bg-gradient-to-br ${color.bg} flex items-center justify-center ${color.text} font-bold text-lg flex-shrink-0`}>
+      {getInitials(company)}
+    </div>
+  );
+};
+
 const reviews = [
   {
     name: "Maria Santos",
@@ -71,7 +95,7 @@ const ReviewsCarousel = () => {
               <p className="text-foreground text-lg md:text-xl leading-relaxed mb-8 italic">
                 "{reviews[current].text}"
               </p>
-              <div className="flex justify-center gap-1 mb-4">
+              <div className="flex justify-center gap-1 mb-6">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star
                     key={i}
@@ -79,8 +103,13 @@ const ReviewsCarousel = () => {
                   />
                 ))}
               </div>
-              <div className="font-heading font-bold text-foreground text-lg">{reviews[current].name}</div>
-              <div className="text-muted-foreground text-sm">{reviews[current].role}</div>
+              <div className="flex items-center justify-center gap-4">
+                <CompanyLogo company={reviews[current].role.split(",")[1]?.trim() || reviews[current].name} />
+                <div className="text-left">
+                  <div className="font-heading font-bold text-foreground text-lg">{reviews[current].name}</div>
+                  <div className="text-muted-foreground text-sm">{reviews[current].role}</div>
+                </div>
+              </div>
             </motion.div>
           </AnimatePresence>
 

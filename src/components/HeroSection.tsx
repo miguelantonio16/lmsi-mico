@@ -1,17 +1,27 @@
 import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
-import heroBg from "@/assets/hero-bg.jpg";
+import manBg from "@/man.png";
+import logo from "@/logo.png";
 
 const HeroSection = () => {
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background">
+      <div className="absolute inset-0 gradient-hero opacity-55" />
       <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${heroBg})` }}
+        className="absolute inset-0 bg-no-repeat bg-center bg-[length:100%_100%] opacity-35"
+        style={{ backgroundImage: `url(${manBg})` }}
       />
-      <div className="absolute inset-0 gradient-hero" />
 
       <div className="relative z-10 container mx-auto px-4 text-center">
+        <motion.img
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.1 }}
+          src={logo}
+          alt="LMSI Logo"
+          className="mx-auto mb-6 h-28 md:h-36 lg:h-44 w-auto"
+        />
+
         <motion.h1
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
@@ -20,7 +30,7 @@ const HeroSection = () => {
         >
           Leadership Manpower
           <br />
-          <span className="text-primary">Services Inc.</span>
+          <span className="text-primary-foreground">Services Inc.</span>
         </motion.h1>
 
         <motion.p

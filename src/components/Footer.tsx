@@ -1,4 +1,4 @@
-import lmsiLogo from "@/assets/lmsi-logo.jpg";
+import logo from "@/logo.png";
 
 const Footer = () => (
   <footer className="bg-foreground border-t border-primary-foreground/10">
@@ -6,8 +6,7 @@ const Footer = () => (
       <div className="grid md:grid-cols-3 gap-8 mb-8">
         <div>
           <div className="flex items-center gap-3 mb-4">
-            <img src={lmsiLogo} alt="LMSI Logo" className="h-10 w-auto" />
-            <span className="font-heading font-bold text-lg text-primary-foreground">LMSI</span>
+            <img src={logo} alt="LMSI Logo" className="h-16 lg:h-20 w-auto" />
           </div>
           <p className="text-primary-foreground/50 text-sm leading-relaxed">
             Leadership Manpower Services Inc. — Your trusted partner in providing highly qualified workers since 2002.

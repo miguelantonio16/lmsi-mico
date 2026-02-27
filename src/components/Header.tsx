@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import lmsiLogo from "@/assets/lmsi-logo.jpg";
+import logo from "@/logo.png";
 
 const navLinks = [
   { label: "Home", href: "#home" },
@@ -38,12 +38,9 @@ const Header = () => {
       }`}
     >
       <div className="container mx-auto px-4 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-20">
+        <div className="flex items-center justify-between h-14 lg:h-16">
           <button onClick={() => scrollTo("#home")} className="flex items-center gap-3">
-            <img src={lmsiLogo} alt="LMSI Logo" className="h-10 lg:h-12 w-auto" />
-            <span className={`font-heading font-bold text-lg lg:text-xl transition-colors ${isScrolled ? "text-foreground" : "text-primary-foreground"}`}>
-              LMSI
-            </span>
+            <img src={logo} alt="LMSI Logo" className="h-16 lg:h-20 w-auto" />
           </button>
 
           <nav className="hidden lg:flex items-center gap-1">

@@ -3,7 +3,7 @@ import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
 import ServicesSection from "@/components/ServicesSection";
 import PhilippineMap from "@/components/PhilippineMap";
-
+import ClientsCarousel from "@/components/ClientsCarousel";
 import ReviewsCarousel from "@/components/ReviewsCarousel";
 import InquireSection from "@/components/InquireSection";
 import Footer from "@/components/Footer";
@@ -15,7 +15,7 @@ const Index = () => (
     <AboutSection />
     <ServicesSection />
     <PhilippineMap />
-    
+    <ClientsCarousel />
     <ReviewsCarousel />
     <InquireSection />
     <Footer />

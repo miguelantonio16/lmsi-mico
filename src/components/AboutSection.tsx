@@ -1,10 +1,10 @@
-import { Building2, Users, Calendar, Award, Target, Eye, ShieldCheck } from "lucide-react";
+import { Building2, Users, Calendar, Award } from "lucide-react";
 import AnimatedSection from "./AnimatedSection";
 
 const stats = [
   { icon: Calendar, value: "2002", label: "Established" },
-  { icon: Users, value: "800+", label: "Active Employees" },
-  { icon: Building2, value: "20+", label: "Enterprise Clients" },
+  { icon: Users, value: "800+", label: "Employees" },
+  { icon: Building2, value: "20+", label: "Clients Served" },
   { icon: Award, value: "20+", label: "Years of Excellence" },
 ];
 
@@ -34,21 +34,22 @@ const AboutSection = () => (
           <p className="text-slate-600 text-lg leading-relaxed mb-6 font-sans">
             Started our operation in June 2002 as a legitimate Job Contractor, Leadership Manpower Services Inc. (LMSI) engages in the business of providing highly qualified workers and employees to various industries across the Philippines.
           </p>
-          <p className="text-slate-600 text-lg leading-relaxed font-sans">
-            With a total of around 800 employees, we have built a reputation for reliability, trustworthiness, and service excellence throughout over two decades of operations.
+          <p className="text-muted-foreground text-lg leading-relaxed">
+            With a total of around 800 employees, we have built a reputation for reliability, 
+            trustworthiness, and service excellence throughout over two decades of operations.
           </p>
         </AnimatedSection>
 
-        <AnimatedSection direction="right" className="grid grid-cols-2 gap-4 lg:gap-6">
-          {stats.map((stat, i) => (
-            <div key={i} className="bg-white rounded-2xl p-6 lg:p-8 border border-slate-200/60 shadow-sm hover:shadow-md transition-shadow group">
-              <div className="w-12 h-12 rounded-xl bg-slate-50 flex items-center justify-center mb-4 group-hover:bg-primary/10 transition-colors">
-                <stat.icon className="w-6 h-6 text-primary" />
+        <AnimatedSection direction="right">
+          <div className="grid grid-cols-2 gap-4">
+            {stats.map((stat, i) => (
+              <div key={i} className="glass-card rounded-xl p-6 text-center hover:shadow-xl transition-shadow">
+                <stat.icon className="w-8 h-8 text-primary mx-auto mb-3" />
+                <div className="font-heading font-bold text-2xl text-foreground">{stat.value}</div>
+                <div className="text-muted-foreground text-sm">{stat.label}</div>
               </div>
-              <div className="font-heading font-bold text-3xl lg:text-4xl text-slate-900 mb-1">{stat.value}</div>
-              <div className="text-slate-500 text-sm font-medium">{stat.label}</div>
-            </div>
-          ))}
+            ))}
+          </div>
         </AnimatedSection>
       </div>
 

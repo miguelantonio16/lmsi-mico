@@ -13,6 +13,7 @@ const InquireSection = () => {
     setIsLoading(true);
 
     try {
+      // Send email using FormSubmit.co
       const response = await fetch("https://formsubmit.co/ajax/micoosayson1@gmail.com", {
         method: "POST",
         headers: {
@@ -53,136 +54,109 @@ const InquireSection = () => {
   };
 
   return (
-    <section id="contact" className="section-padding bg-slate-950 border-t border-slate-900">
+    <section id="contact" className="section-padding bg-foreground">
       <div className="container mx-auto">
-        <AnimatedSection className="text-center mb-16 lg:mb-20">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-white font-semibold text-sm mb-6 border border-white/20">
-            Get in Touch
-          </div>
-          <h2 className="font-heading font-extrabold text-4xl lg:text-5xl text-white mb-6">
-            Ready to <span className="text-primary">Scale?</span>
+        <AnimatedSection className="text-center mb-16">
+          <h2 className="font-heading font-bold text-3xl md:text-4xl lg:text-5xl text-primary-foreground mb-4">
+            Inquire <span className="text-primary">With Us</span>
           </h2>
-          <p className="text-slate-400 text-lg max-w-2xl mx-auto font-sans">
-            Contact us today to discuss how our manpower solutions can drive your business forward.
+          <div className="w-20 h-1 gradient-primary mx-auto rounded-full mb-6" />
+          <p className="text-primary-foreground/60 text-lg max-w-2xl mx-auto">
+            Ready to find the right workforce solution? Get in touch today.
           </p>
         </AnimatedSection>
 
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 max-w-6xl mx-auto items-start">
           <AnimatedSection direction="left">
-            <div className="space-y-10">
-              <div className="flex items-start gap-5 group">
-                <div className="w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center flex-shrink-0 border border-white/10 group-hover:bg-primary/20 group-hover:border-primary/50 transition-colors">
-                  <MapPin className="w-6 h-6 text-primary" />
+            <div className="space-y-8">
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 gradient-primary rounded-xl flex items-center justify-center flex-shrink-0">
+                  <MapPin className="w-6 h-6 text-primary-foreground" />
                 </div>
                 <div>
-                  <h4 className="font-heading font-bold text-xl text-white mb-2">Office Address</h4>
-                  <p className="text-slate-400 font-sans leading-relaxed">
-                    Maerix Terrace Bldg. Ilem Homes<br />
-                    Brgy. Tagapo, City of Santa Rosa, Laguna
-                  </p>
+                  <h4 className="font-heading font-semibold text-primary-foreground mb-1">Office Address</h4>
+                  <p className="text-primary-foreground/60">Maerix Terrace Bldg. Ilem Homes Brgy. Tagapo, City of Santa Rosa, Laguna</p>
                 </div>
               </div>
-              <div className="flex items-start gap-5 group">
-                <div className="w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center flex-shrink-0 border border-white/10 group-hover:bg-primary/20 group-hover:border-primary/50 transition-colors">
-                  <Phone className="w-6 h-6 text-primary" />
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 gradient-primary rounded-xl flex items-center justify-center flex-shrink-0">
+                  <Phone className="w-6 h-6 text-primary-foreground" />
                 </div>
                 <div>
-                  <h4 className="font-heading font-bold text-xl text-white mb-2">Phone</h4>
-                  <p className="text-slate-400 font-sans text-lg">(0968) 876-8734</p>
+                  <h4 className="font-heading font-semibold text-primary-foreground mb-1">Phone</h4>
+                  <p className="text-primary-foreground/60">(0968) 876-8734</p>
                 </div>
               </div>
-              <div className="flex items-start gap-5 group">
-                <div className="w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center flex-shrink-0 border border-white/10 group-hover:bg-primary/20 group-hover:border-primary/50 transition-colors">
-                  <Mail className="w-6 h-6 text-primary" />
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 gradient-primary rounded-xl flex items-center justify-center flex-shrink-0">
+                  <Mail className="w-6 h-6 text-primary-foreground" />
                 </div>
                 <div>
-                  <h4 className="font-heading font-bold text-xl text-white mb-2">Email</h4>
-                  <p className="text-slate-400 font-sans text-lg">info@lmsi.com.ph</p>
+                  <h4 className="font-heading font-semibold text-primary-foreground mb-1">Email</h4>
+                  <p className="text-primary-foreground/60">info@lmsi.com.ph</p>
                 </div>
               </div>
             </div>
           </AnimatedSection>
 
           <AnimatedSection direction="right">
-            <div className="bg-slate-900 rounded-3xl p-8 lg:p-10 border border-slate-800 shadow-2xl">
-              <form onSubmit={handleSubmit} className="space-y-5">
-                {submitStatus === "success" && (
-                  <div className="p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-xl flex items-center gap-3 text-emerald-400 font-medium">
-                    <CheckCircle className="w-5 h-5 flex-shrink-0" />
-                    <p>{statusMessage}</p>
-                  </div>
-                )}
-                {submitStatus === "error" && (
-                  <div className="p-4 bg-rose-500/10 border border-rose-500/30 rounded-xl flex items-center gap-3 text-rose-400 font-medium">
-                    <AlertCircle className="w-5 h-5 flex-shrink-0" />
-                    <p>{statusMessage}</p>
-                  </div>
-                )}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div className="space-y-1.5">
-                    <label className="text-sm font-medium text-slate-300 ml-1">Full Name</label>
-                    <input
-                      type="text"
-                      placeholder="John Doe"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      required
-                      disabled={isLoading}
-                      className="w-full px-5 py-3.5 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder:text-slate-600 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all disabled:opacity-50"
-                    />
-                  </div>
-                  <div className="space-y-1.5">
-                    <label className="text-sm font-medium text-slate-300 ml-1">Email Address</label>
-                    <input
-                      type="email"
-                      placeholder="john@company.com"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      required
-                      disabled={isLoading}
-                      className="w-full px-5 py-3.5 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder:text-slate-600 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all disabled:opacity-50"
-                    />
-                  </div>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {submitStatus === "success" && (
+                <div className="p-4 bg-green-500/20 border border-green-500/50 rounded-xl flex items-center gap-3 text-green-600">
+                  <CheckCircle className="w-5 h-5 flex-shrink-0" />
+                  <p>{statusMessage}</p>
                 </div>
-                <div className="space-y-1.5">
-                  <label className="text-sm font-medium text-slate-300 ml-1">Company Name <span className="text-slate-600">(Optional)</span></label>
-                  <input
-                    type="text"
-                    placeholder="Acme Corporation"
-                    value={formData.company}
-                    onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                    disabled={isLoading}
-                    className="w-full px-5 py-3.5 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder:text-slate-600 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all disabled:opacity-50"
-                  />
+              )}
+              {submitStatus === "error" && (
+                <div className="p-4 bg-red-500/20 border border-red-500/50 rounded-xl flex items-center gap-3 text-red-600">
+                  <AlertCircle className="w-5 h-5 flex-shrink-0" />
+                  <p>{statusMessage}</p>
                 </div>
-                <div className="space-y-1.5">
-                  <label className="text-sm font-medium text-slate-300 ml-1">Your Message</label>
-                  <textarea
-                    placeholder="Tell us about your manpower needs..."
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    required
-                    disabled={isLoading}
-                    rows={4}
-                    className="w-full px-5 py-4 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder:text-slate-600 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all resize-none disabled:opacity-50"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  disabled={isLoading}
-                  className="w-full bg-primary text-primary-foreground font-sans font-semibold px-8 py-4 rounded-xl text-lg shadow-lg shadow-primary/25 hover:bg-primary/90 transition-all active:scale-[0.98] flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed mt-2"
-                >
-                  {isLoading ? (
-                    "Sending..."
-                  ) : (
-                    <>
-                      <Send className="w-5 h-5" />
-                      Send Inquiry
-                    </>
-                  )}
-                </button>
-              </form>
-            </div>
+              )}
+              <input
+                type="text"
+                placeholder="Your Name"
+                value={formData.name}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                required
+                disabled={isLoading}
+                className="w-full px-5 py-4 rounded-xl bg-primary-foreground/10 border border-primary-foreground/20 text-primary-foreground placeholder:text-primary-foreground/40 focus:outline-none focus:border-primary transition-colors disabled:opacity-50"
+              />
+              <input
+                type="email"
+                placeholder="Email Address"
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                required
+                disabled={isLoading}
+                className="w-full px-5 py-4 rounded-xl bg-primary-foreground/10 border border-primary-foreground/20 text-primary-foreground placeholder:text-primary-foreground/40 focus:outline-none focus:border-primary transition-colors disabled:opacity-50"
+              />
+              <input
+                type="text"
+                placeholder="Company Name"
+                value={formData.company}
+                onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                disabled={isLoading}
+                className="w-full px-5 py-4 rounded-xl bg-primary-foreground/10 border border-primary-foreground/20 text-primary-foreground placeholder:text-primary-foreground/40 focus:outline-none focus:border-primary transition-colors disabled:opacity-50"
+              />
+              <textarea
+                placeholder="Tell us about your manpower needs..."
+                value={formData.message}
+                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                required
+                disabled={isLoading}
+                rows={4}
+                className="w-full px-5 py-4 rounded-xl bg-primary-foreground/10 border border-primary-foreground/20 text-primary-foreground placeholder:text-primary-foreground/40 focus:outline-none focus:border-primary transition-colors resize-none disabled:opacity-50"
+              />
+              <button
+                type="submit"
+                disabled={isLoading}
+                className="w-full gradient-primary text-primary-foreground font-heading font-semibold px-8 py-4 rounded-xl text-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <Send className="w-5 h-5" />
+                {isLoading ? "Sending..." : "Send Inquiry"}
+              </button>
+            </form>
           </AnimatedSection>
         </div>
       </div>

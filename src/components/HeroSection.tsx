@@ -5,11 +5,7 @@ import manBg from "@/man.png";
 const HeroSection = () => {
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background">
-      {/* Dark Corporate Overlay Gradient */}
-      <div className="absolute inset-0 bg-slate-950/80 z-10" />
-      <div className="absolute inset-0 gradient-hero z-10 opacity-90" />
-
-      {/* Background Image */}
+      <div className="absolute inset-0 gradient-hero opacity-55" />
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url(${manBg})` }}
